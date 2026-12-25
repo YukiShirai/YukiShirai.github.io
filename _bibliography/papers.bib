@@ -7,9 +7,9 @@
 
 @article{shirai2027retargetRL,
 abbr={Skill Learning},
-  title={Learning Dexterous Manipulation from Human Video},
-  author={Shirai, Yuki and WIP},
-  journal={WIP},
+  title={Physics-Aware Retargeting for Multi-Finger Manipulation},
+  author={Shirai, Yuki and Jha, Devesh K and Hauser, Kris},
+  journal={Under review for RAL2027},
   year={2027},
   abstract={WIP},
 video={https://www.youtube.com/live/Velq-bBfX-o?si=N5ZgI7_DDpQIzflc&t=24586},
@@ -46,6 +46,25 @@ video={https://youtu.be/xpMitkxN6Ls?si=22GR9ZuNHqRfg70d},
 selected={true},
 code={https://github.com/merlresearch/unic}
 }
+
+
+@misc{yoo2026rhdlo,
+abbr={Skill Learning},
+  title={R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects},
+  author={Yoo, Uksang and Gowda, Shamak and Jain, Nikhil and Kim, Daehwa and
+               Jin, Shutong and Chen, Ziyang and Dinkel, Holly and Shirai, Yuki and
+               Jha, Devesh and Hauser, Kris and Goldberg, Ken},
+  journal={Under review for ICRA2027},
+  year={2026},
+  abstract={Routing hoses and tubing requires predicting dynamics for hollow deformable linear objects (HDLOs) that are difficult to capture reliably with any single simulator. We present R-HDLO, a framework for goal-conditioned hose routing that learns predictive dynamics across heterogeneous physics formulations and adapts them to previously unseen hoses through interaction. R-HDLO trains an object-centric graph dynamics model using data from AVBD, XPBD, articulated capsule-chain, and FEM simulators, then infers and refines a latent mechanics representation from observed hose interactions. Under a matched total training-data budget, multi-physics HDLO training reduces node RMSE across held-out simulation backends by 9.6% relative to the best single-source model and by up to 16.4% across single-source models. We integrate the adapted dynamics model with sampling-based model predictive control for closed-loop routing. In simulation, R-HDLO achieves 81.3% routing success across multiple hose mechanics and routing goals, compared with 25.0% for the best single-source learned model and 20.8% for the fixed-parameter direct-physics reference. On the physical system, R-HDLO achieves 62.5% average success across two routing goals while enabling replanning in approximately 1.07 s per step, over 280× faster than direct simulation.},
+preview={rhdlo.gif},
+arxiv={arXiv:2612.11634},
+website={https://routing-hose.github.io/},
+  google_scholar_id={blknAaTinKkC},
+selected={false},
+code={https://github.com/uksangyoo/routing-hose}
+}
+
 
 @article{shirai2026unic,
 abbr={Skill Learning},
