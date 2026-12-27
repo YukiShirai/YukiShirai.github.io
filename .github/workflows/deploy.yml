@@ -60,6 +60,12 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  schedule:
+    - cron: "23 17 * * 0"
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -81,6 +87,26 @@ jobs:
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
+      - name: Test Scholar citation cache
+        if: github.event_name == 'pull_request'
+        run: |
+          python -m pip install lxml PyYAML protego
+          python -m unittest discover -s _scripts -p test_update_scholar_citations.py
+      - name: Refresh cached Scholar citations
+        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref_name == github.event.repository.default_branch
+        run: |
+          if python -m pip install lxml PyYAML protego && python -m unittest discover -s _scripts -p test_update_scholar_citations.py; then
+            python _scripts/update_scholar_citations.py
+          else
+            echo "::warning::Scholar cache update skipped; dependencies or tests failed"
+          fi
+          git add _data/citations.yml
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update Scholar citation cache"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
       - name: Update _config.yml ⚙️
         uses: fjogeleit/yaml-update-action@main
         with:
