@@ -334,15 +334,28 @@
             ></span>
           {% endif %}
           {% if site.enable_publication_badges.google_scholar and entry_has_google_scholar_badge %}
+            {% assign scholar_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id %}
+            {% assign cached_paper = site.data.citations.papers[scholar_key] %}
+            {% assign citation_count = cached_paper.citations %}
             <a
               href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
               aria-label="Google Scholar link"
               role="button"
             >
-              <img
-                src="https://img.shields.io/badge/scholar-{% google_scholar_citations site.data.socials.scholar_userid entry.google_scholar_id %}-4285F4?logo=googlescholar&labelColor=beige"
-                alt="{% google_scholar_citations site.data.socials.scholar_userid entry.google_scholar_id %} Google Scholar citations"
-              >
+              {% if citation_count != nil %}
+                <img
+                  src="https://img.shields.io/badge/scholar-{{ citation_count }}-4285F4?logo=googlescholar&labelColor=beige"
+                  alt="{{ citation_count }} Google Scholar citations"
+                  {% if cached_paper.updated_at %}
+                    title="Last fetched {{ cached_paper.updated_at | escape }} (UTC)"
+                  {% endif %}
+                >
+              {% else %}
+                <img
+                  src="https://img.shields.io/badge/Google-Scholar-4285F4?logo=googlescholar&labelColor=beige"
+                  alt="Google Scholar"
+                >
+              {% endif %}
             </a>
           {% endif %}
           {% if site.enable_publication_badges.inspirehep and entry_has_inspirehep_badge %}
